@@ -13,16 +13,31 @@ a{color:#0B5D52}a:hover{color:#08463E}
 .fl a{text-decoration:none}.nav a:hover{color:#0B5D52}
 </style>
 <style>html{scroll-behavior:smooth} .prose p{margin:0 0 18px} .prose h2{margin:40px 0 14px;font-size:28px;line-height:1.2;font-weight:800} .prose ul{margin:0 0 18px;padding-left:22px} .prose li{margin-bottom:6px}</style>
+<style>
+.nav-toggle{display:none;align-items:center;justify-content:center;width:48px;height:48px;border:0;border-radius:12px;background:transparent;cursor:pointer;padding:0}
+.nav-toggle svg{display:block}
+.nav-toggle .ic-close{display:none}
+@media (max-width: 900px){
+.nav-toggle{display:inline-flex}
+.site-header{flex-wrap:wrap!important;gap:12px!important}
+.site-header > a:first-child{flex:1 1 0;min-width:0}
+.site-header .nav-links{display:none!important}
+.site-header.open .nav-links{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:18px!important;width:100%;padding:8px 0 16px;font-size:18px!important}
+.site-header.open .nav-toggle .ic-open{display:none}
+.site-header.open .nav-toggle .ic-close{display:block}
+}
+</style>
 </head>
 <body>
 <div style="font-family: 'Montserrat', system-ui, sans-serif; color: #1B2E45; width: 100%; font-size: 17px; line-height: 1.6">
 <header style="background: #fff; border-bottom: 1px solid #DCE7E3">
-<div style="max-width: 1300px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<div class="site-header" style="max-width: 1300px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
 <a href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #1B2E45">
 <img src="assets/cerul.png" alt="Logo Asociația CERUL EȘTI TU" style="width: 56px; height: 56px; object-fit: contain">
 <span style="display: flex; flex-direction: column; line-height: 1.25"><strong style="font-size: 17px; font-weight: 800">Centrul de Incluziune Socială Boziaș</strong><span style="font-size: 16px; color: #4A5D70">Asociația CERUL EȘTI TU</span></span>
 </a>
-<nav class="nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-weight: 600; font-size: 16px">
+<button class="nav-toggle" type="button" aria-label="Deschide meniul" aria-expanded="false" style="color: #1B2E45"><svg class="ic-open" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="ic-close" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<nav class="nav nav-links" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-weight: 600; font-size: 16px">
 <a href="despre.html" style="color: #0B5D52; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;">Despre proiect</a><a href="noutati.html" style="color: #1B2E45;">Noutăți</a><a href="contact.html" style="color: #1B2E45;">Contact</a>
 <a href="contact.html" style="background: #0B5D52; color: #fff; padding: 12px 22px; border-radius: 10px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Ia legătura cu noi</a>
 </nav>
@@ -95,5 +110,8 @@ a{color:#0B5D52}a:hover{color:#08463E}
 <div style="max-width: 1300px; margin: 0 auto; padding: 20px 0; border-top: 1px solid #33475E; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: #C9D6DF"><span>© 2026 Asociația CERUL EȘTI TU</span><span class="fl" style="display: flex; gap: 24px"><a href="confidentialitate.html" style="color: #E3EBF0">Politica de confidențialitate</a><a href="cookies.html" style="color: #E3EBF0">Cookies</a></span></div>
 </footer>
 </div>
+<script>
+document.querySelectorAll('.nav-toggle').forEach(function(b){b.addEventListener('click',function(){var h=b.closest('.site-header');var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});});
+</script>
 </body>
 </html>
