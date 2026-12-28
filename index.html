@@ -28,7 +28,9 @@ a{color:#0B5D52}a:hover{color:#08463E}
 .site-header{flex-wrap:wrap!important;gap:12px!important}
 .site-header > a:first-child{flex:1 1 0;min-width:0}
 .site-header .nav-links{display:none!important}
-.site-header.open .nav-links{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:18px!important;width:100%;padding:8px 0 16px;font-size:18px!important}
+.site-header{position:relative!important}
+.site-header.open .nav-links{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:20px!important;font-size:18px!important;position:absolute;top:100%;left:0;right:0;z-index:100;padding:28px 24px 32px;background:rgba(15,32,48,0.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:0 0 20px 20px;box-shadow:0 16px 40px rgba(0,0,0,0.25)}
+.site-header.open .nav-links a:not(:last-child){color:#fff!important;text-decoration-color:#F2B653!important}
 .site-header.open .nav-toggle .ic-open{display:none}
 .site-header.open .nav-toggle .ic-close{display:block}
 }
